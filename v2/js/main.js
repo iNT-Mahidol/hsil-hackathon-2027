@@ -1,9 +1,14 @@
 // Mahidol x Harvard Hackathon — Thailand Hub landing page, v2 ("Official programme")
 // Progressive enhancement only: every section is readable without this file.
 
-// Flip REGISTRATION_OPEN to true and set APPLY_URL when applications open (Dec 2026).
-const REGISTRATION_OPEN = false;
-const APPLY_URL = '';
+const APPLY_URL = 'https://airtable.com/appNA0PjzuuL7gcjs/pagyDjANA7F1fJYcV/form';
+const registrationConfig = document.querySelector('[data-registration-config]');
+const REGISTRATION_OPEN_AT = Date.parse(registrationConfig?.dataset.registrationOpenAt ?? '');
+const serverNowSeconds = Number(registrationConfig?.dataset.registrationServerNow);
+const serverClockStartedAt = performance.now();
+const registrationNow = () => Number.isFinite(serverNowSeconds) && serverNowSeconds > 0
+  ? serverNowSeconds * 1000 + performance.now() - serverClockStartedAt
+  : Date.now();
 
 // 9 Apr 2027, 08:00 Bangkok (UTC+7)
 const HACKATHON_START_UTC = Date.UTC(2027, 3, 9, 1, 0, 0);
@@ -13,7 +18,7 @@ const MS_PER_DAY = 86400000;
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'th';
 const STRINGS = {
   th: {
-    cta: { label: 'สมัครเข้าร่วมการแข่งขัน', short: 'สมัคร', note: 'เปิดรับสมัครแล้ว', status: 'เปิดรับสมัครแล้ว' },
+    cta: { label: 'สมัครเข้าร่วม', short: 'สมัคร', note: 'เปิดรับสมัครแล้ว', status: 'เปิดรับสมัครแล้ว' },
     countdown: (days) => `อีก ${days} วันถึงวันแข่งขัน 9–10 เมษายน 2570`,
     stepStatus: 'สถานะ: ', stepNow: 'ช่วงปัจจุบัน', stepNext: 'ลำดับถัดไป',
     tickerPause: 'หยุด', tickerPlay: 'เล่น', tickerPauseLabel: 'หยุดแถบข้อความเลื่อน', tickerPlayLabel: 'เล่นแถบข้อความเลื่อน',
@@ -26,13 +31,17 @@ const STRINGS = {
   },
 }[LANG];
 
-// Closed state: every CTA reads "Coming Soon" and is plain text, not a link (the HTML holds the same
-// markup as the no-JS fallback, so nothing is rewritten). Open state: the CTAs become links to APPLY_URL.
-const CTA = REGISTRATION_OPEN ? { href: APPLY_URL || '#', ...STRINGS.cta } : null;
-
-function applyCta(cta) {
-  document.documentElement.classList.toggle('is-registration-open', REGISTRATION_OPEN);
-  if (!cta) return;
+// The closed HTML is the no-JS fallback. WordPress exports a server timestamp into the config element;
+// the static page falls back to the visitor's clock.
+function applyCta() {
+  const open = Number.isFinite(REGISTRATION_OPEN_AT) && registrationNow() >= REGISTRATION_OPEN_AT;
+  document.documentElement.classList.toggle('is-registration-open', open);
+  if (!open) {
+    const remaining = REGISTRATION_OPEN_AT - registrationNow();
+    if (remaining > 0) setTimeout(applyCta, Math.min(remaining, 2147483647));
+    return;
+  }
+  const cta = { href: APPLY_URL, ...STRINGS.cta };
   // data-cta="label|short" become links with labels in the page language; data-cta-note / data-reg-status get the status text
   document.querySelectorAll('[data-cta]').forEach((el) => {
     el.href = cta.href;
@@ -188,7 +197,7 @@ function setupTicker() {
   setRunning(true);
 }
 
-applyCta(CTA);
+applyCta();
 setupNavToggle();
 setupTicker();
 setupMobileBar();

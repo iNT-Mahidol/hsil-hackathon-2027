@@ -43,9 +43,9 @@ The page has to work at every width from 360px to 1440px+, not just at the break
 
 ## Registration CTA switch
 
-The CTA has two states, set by `REGISTRATION_OPEN` / `APPLY_URL` at the top of `js/main.js`:
-- **Closed** (default): every CTA (header, hero, closing section, mobile bar) reads "Coming Soon" and has no `href`, so it is plain text styled as a button (`.btn:not([href])` drops the arrow and the hover). The status texts read "เปิดรับสมัครเร็ว ๆ นี้". There is no separate "Coming Soon" label elsewhere on the page.
-- **Open**: JS turns the CTAs into links to `APPLY_URL` with the "สมัครเข้าร่วมการแข่งขัน" / "สมัคร" labels and sets the status texts to "เปิดรับสมัครแล้ว".
+The CTA opens at `2026-12-01T00:00:00+07:00`, set in each page's `data-registration-open-at`. On WordPress, the exporter fills `data-registration-server-now` from the server timestamp; static hosting uses the visitor's clock as a fallback.
+- **Closed**: every CTA (header, hero, closing section, mobile bar) reads "Coming Soon" and has no `href`, so it is plain text styled as a button (`.btn:not([href])` drops the arrow and the hover). The status texts read "เปิดรับสมัครเร็ว ๆ นี้". There is no separate "Coming Soon" label elsewhere on the page.
+- **Open**: JS turns the CTAs into links to `APPLY_URL` with the "สมัครเข้าร่วม" / "สมัคร" labels and sets the status texts to "เปิดรับสมัครแล้ว".
 
 JS rewrites elements with `data-cta="label"` or `data-cta="short"` (href, text, and drops `lang="en"`), and elements with `data-cta-note` or `data-reg-status` (text). The HTML holds the closed state as the no-JS fallback, so in the closed state JS changes nothing. Keep the two in sync when you edit copy.
 

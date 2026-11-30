@@ -43,6 +43,15 @@ export function convertBody(body, { prefix, exists = () => true }) {
   }
 
   const out = body.replace(TAG, (tag) => {
+    if (/\sdata-registration-config(?:\s|>)/.test(tag)) {
+      if (!/\sdata-registration-open-at="[^"]+"/.test(tag) || !/\sdata-registration-server-now=""/.test(tag)) {
+        errors.push(`registration config requires data-registration-open-at and empty data-registration-server-now: ${tag}`);
+      }
+      tag = tag.replace(
+        /\sdata-registration-server-now=""/,
+        ' data-registration-server-now="<?php echo esc_attr( (string) time() ); ?>"',
+      );
+    }
     for (const name of ['src', 'href']) {
       const v = attr(tag, name);
       if (v?.startsWith('/') && !v.startsWith('//')) errors.push(`root-relative ${name}="${v}" in ${tag}`);

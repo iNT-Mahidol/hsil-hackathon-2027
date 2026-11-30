@@ -28,7 +28,7 @@ The only official Thailand Hub of the global HSIL Hackathon: the 8th global edit
 ## Operating Context
 
 - Applicants find the page through university channels and press, and read it mostly on phones; the page must work from 360px to 1440px+.
-- Registration is a two-state switch in `js/main.js` (`REGISTRATION_OPEN`, `APPLY_URL`): closed shows "Coming Soon" with no link, open turns the CTAs into links to the external application form.
+- Registration opens automatically at 00:00 Bangkok time on 1 December 2026. The WordPress export supplies server time to `js/main.js`; the static site falls back to the visitor's clock. Once open, the CTAs link to the external application form.
 - The schedule follows Harvard HSIL's announcement; the page marks the current stage from today's date.
 
 ## Capabilities and Constraints

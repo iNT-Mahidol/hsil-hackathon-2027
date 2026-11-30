@@ -26,6 +26,18 @@ test('rewrites data-lang-link hrefs', () => {
   );
 });
 
+test('injects the WordPress server time into the registration config', () => {
+  const html = '<div data-registration-config data-registration-open-at="2026-12-01T00:00:00+07:00" data-registration-server-now=""></div>';
+  assert.equal(
+    convertBody(html, { prefix: '' }),
+    '<div data-registration-config data-registration-open-at="2026-12-01T00:00:00+07:00" data-registration-server-now="<?php echo esc_attr( (string) time() ); ?>"></div>',
+  );
+  assert.throws(
+    () => convertBody('<div data-registration-config data-registration-server-now=""></div>', { prefix: '' }),
+    /registration config requires/,
+  );
+});
+
 test('fails on a language link without data-lang-link', () => {
   assert.throws(() => convertBody('<a href="en/" hreflang="en">EN</a>', { prefix: '' }), /language link without data-lang-link/);
   assert.throws(() => convertBody('<a href="../">TH</a>', { prefix: '../' }), /language link without data-lang-link/);
