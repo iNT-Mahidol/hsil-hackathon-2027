@@ -1287,7 +1287,7 @@ a:hover {
   }
 }
 .roles span:not(:last-child)::after {
-  content: " /";
+  content: " /";
   color: var(--crimson);
   font-weight: 300;
 }
