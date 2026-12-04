@@ -1,4 +1,4 @@
-// Mahidol x Harvard Hackathon — Thailand Hub landing page ("ศูนย์ประเทศไทย: the artwork, carried through the page")
+// HSIL Hackathon 2027 by Mahidol University — Thailand Hub landing page ("ศูนย์ประเทศไทย: the artwork, carried through the page")
 // Progressive enhancement only: every section is readable without this file.
 
 const APPLY_URL = 'https://airtable.com/appNA0PjzuuL7gcjs/pagyDjANA7F1fJYcV/form';
