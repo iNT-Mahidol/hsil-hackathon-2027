@@ -1281,6 +1281,11 @@ a:hover {
 .roles span {
   white-space: nowrap;
 }
+@media (max-width: 720px) {
+  .roles span {
+    white-space: normal;
+  }
+}
 .roles span:not(:last-child)::after {
   content: " /";
   color: var(--crimson);
