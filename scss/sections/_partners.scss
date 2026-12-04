@@ -1,7 +1,7 @@
 @use "../abstracts" as *;
 
 // 05: partner tiers as ruled rows (Thai tier label | logos). Mahidol, the host, comes first and largest;
-// then the global and strategic partners, sponsors and the 2569 press list.
+// then the global and strategic partners.
 .tiers {
   border-top: 1px solid var(--rule-strong);
 
@@ -46,34 +46,5 @@
   &__host {
     display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px;
     p { font-size: 17px; line-height: 1.6; max-width: 22em; }
-  }
-}
-
-.press {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px;
-  @include mobile { grid-template-columns: minmax(0, 1fr); }
-
-  a {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px;
-    border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 18px; font-weight: 400;
-
-    &::after { content: "↗"; font-family: var(--font-mono); font-size: 14px; color: var(--ink-soft); }
-    &:hover { color: var(--crimson); }
-    &:hover::after { color: var(--crimson); }
-  }
-}
-
-// 2569 co-organisers and sponsors: logos at one optical height, the lead tier larger
-.logo-wall {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px;
-  @include mobile { gap: 16px 24px; }
-
-  img {
-    height: 44px; width: auto; max-width: 150px; object-fit: contain;
-    @include mobile { height: 34px; max-width: 120px; }
-  }
-  &--lead {
-    img { height: 52px; max-width: 200px; @include mobile { height: 42px; max-width: 150px; } }
-    + .logo-wall { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--rule); }
   }
 }
