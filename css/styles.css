@@ -1765,11 +1765,13 @@ a:hover {
   }
 }
 .tiers__logo--partner {
-  height: 34px;
+  height: 56px;
+  object-fit: contain;
+  object-position: left center;
 }
 @media (max-width: 720px) {
   .tiers__logo--partner {
-    height: 28px;
+    height: 44px;
   }
 }
 .tiers__logo--nia {
