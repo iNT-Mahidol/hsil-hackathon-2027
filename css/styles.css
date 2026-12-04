@@ -310,16 +310,45 @@ a:hover {
   color: var(--crimson);
 }
 .brand__partner {
-  height: 30px;
+  height: 40px;
   width: auto;
   flex: none;
 }
 @media (max-width: 720px) {
   .brand__partner {
-    height: 21px;
+    height: auto;
+    max-height: 40px;
+    width: 242px;
     min-width: 0;
     flex: 0 1 auto;
   }
+}
+.brand__title {
+  display: flex;
+  flex-direction: column;
+  padding-left: clamp(12px, 1.1vw, 16px);
+  border-left: 1px solid var(--rule);
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .brand__title {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .brand__title {
+    display: none;
+  }
+}
+.brand__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.brand__sub {
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 
 .main-nav {
