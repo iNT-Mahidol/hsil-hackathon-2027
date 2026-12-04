@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Source of assets/og-image.jpg (1200×630 share image). Render: see "Share image" in CLAUDE.md.
+     Key content stays inside a 72px safe area; the copy is English so TH and EN share one image. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG image</title>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;800&amp;family=Kanit:wght@500&amp;display=block" rel="stylesheet">
+<style>
+  :root {
+    --mint: #53EF9E; --white: #FFFFFF; --silver: #C9D3D1; --ink: #04312F; --rule: #D3E5DD;
+    --crimson: #A51C30; --crimson-bright: #E0203C; --scrim: rgb(2 42 49 / 0.72); --scrim-soft: rgb(2 42 49 / 0.35);
+    --shadow: rgb(0 0 0 / 0.35);
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: "Mona Sans", sans-serif; color: var(--white); background: #06403F; display: flex; flex-direction: column; }
+  .bar { height: 128px; flex: none; background: var(--white); border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; gap: 22px; padding: 0 72px; }
+  .bar img { display: block; }
+  .bar .seal { height: 76px; }
+  .bar .x { font-family: "Mona Sans", sans-serif; font-weight: 500; font-size: 30px; color: var(--crimson); }
+  .bar .hsil { height: 60px; }
+  .hero { flex: 1; padding: 40px 72px 0; display: flex; flex-direction: column;
+    background: linear-gradient(90deg, var(--scrim) 0%, var(--scrim) 48%, var(--scrim-soft) 70%, transparent 86%),
+      #06403F url("../assets/hero-bg.webp") right bottom / cover no-repeat; }
+  .lead, .word { background: linear-gradient(180deg, var(--white) 40%, var(--silver) 72%, var(--white) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(4px 5px 6px var(--shadow)); }
+  .title { font-weight: 800; font-size: 112px; line-height: 0.98; letter-spacing: -0.025em; white-space: nowrap; }
+  .lead { display: block; width: fit-content; font-size: 0.5em; line-height: 1.2; letter-spacing: -0.01em; }
+  .yearline { display: flex; align-items: center; gap: 32px; margin-top: 6px; }
+  .year { font-weight: 800; font-size: 112px; line-height: 0.98; letter-spacing: -0.025em; color: var(--mint);
+    filter: drop-shadow(4px 5px 4px var(--shadow)); }
+  .theme { max-width: 15em; padding: 4px 0 4px 20px; border-left: 6px solid var(--crimson-bright);
+    color: var(--mint); font-size: 28px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+  .by { margin-top: 14px; font-weight: 600; font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; }
+  .when { margin-top: 6px; font-weight: 500; font-size: 22px; color: var(--silver); }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <img class="seal" src="../assets/logos/mahidol-seal.png" alt="">
+    <span class="x">×</span>
+    <img class="hsil" src="../assets/logos/harvard-hsil.png" alt="">
+  </div>
+  <div class="hero">
+    <p class="title"><span class="lead">HSIL</span> <span class="word">Hackathon</span></p>
+    <div class="yearline">
+      <p class="year">2027</p>
+      <p class="theme">Building High-Value Health Systems: Leveraging AI</p>
+    </div>
+    <p class="by">by Mahidol University | Thailand Hub</p>
+    <p class="when">9–10 April 2027 · Bangkok</p>
+  </div>
+</body>
+</html>
