@@ -15,7 +15,7 @@ The page was first ported from the Claude Design canvas at https://claude.ai/art
   - `abstracts/`: the breakpoint variables and the `tablet-down` / `mobile` mixins. This folder emits no CSS.
   - `base/`: `_tokens.scss` (the `:root` custom properties) and `_base.scss` (reset, body, links, focus, `.sr-only`, `.nowrap`).
   - `layout/`: container, status bar, header and nav, the numbered `.section` frame and `.split` rows, footer, and the sticky mobile bar `.m-bar`.
-  - `components/`: reusable pieces (eyebrow, buttons, ruled `.facts` definition lists, `.numbered` lists, photo frames, placeholder/todo/`data-mock`).
+  - `components/`: reusable pieces (buttons, ruled `.facts` definition lists, `.numbered` lists, photo frames, placeholder/todo/`data-mock`).
   - `sections/`: one partial per page section, in page order (hero, numbers, about, benefits, pathway, archive, partners, faq).
   - `main.scss` sets the cascade order: tokens, then base, layout, components, sections. A new partial goes into the matching folder and gets a `@use` line in `main.scss`.
   - Tokens stay CSS custom properties, not Sass variables, because they change at runtime (`--gutter` on mobile, the `--on-*` set inside dark bands). Primitive scales hold the raw hex values; semantic aliases (`--ink`, `--green`, `--mint`, `--deep`, `--crimson`, …) point at them, and components use those. Put no raw hex outside `base/_tokens.scss`.

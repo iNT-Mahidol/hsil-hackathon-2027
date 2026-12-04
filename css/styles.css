@@ -540,25 +540,6 @@ a:hover {
   }
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--ink);
-}
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 5px;
-  height: 1.4em;
-  border-radius: 1px;
-  background: var(--crimson);
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -898,14 +879,6 @@ a:hover {
     grid-column: 1/-1;
   }
 }
-.hero .eyebrow {
-  color: var(--white);
-  font-size: clamp(15px, 1.4vw, 19px);
-}
-.hero .eyebrow::before {
-  background: var(--crimson-bright);
-  width: 6px;
-}
 .hero__title, .hero__year {
   font-family: var(--font-display);
   font-weight: 800;
@@ -966,9 +939,6 @@ a:hover {
   font-size: clamp(18px, 2.1vw, 28px);
   line-height: 1.25;
   letter-spacing: -0.01em;
-}
-.hero__by-sep {
-  color: var(--crimson-bright);
 }
 .hero__body {
   display: contents;
