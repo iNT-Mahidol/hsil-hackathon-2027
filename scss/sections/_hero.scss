@@ -29,11 +29,6 @@
     @include tablet-down { grid-column: 1 / -1; }
   }
 
-  // Eyebrow as in the artwork: small crimson bar, white text
-  .eyebrow {
-    color: var(--white); font-size: clamp(15px, 1.4vw, 19px);
-    &::before { background: var(--crimson-bright); width: 6px; }
-  }
 
   // "Hackathon" is ~5.5em wide in Mona Sans 800 (and in the Arial fallback), so 10vw keeps it inside the
   // viewport at 360px with a 16px gutter. The "Mahidol x Harvard" lead (~9.5em) sits above it at 0.5em.
@@ -57,12 +52,18 @@
     margin-bottom: clamp(8px, 1.6vw, 20px);
   }
   &__theme {
-    // crimson vertical bar right after "2027", as the eyebrow's bar
+    // crimson vertical bar right after "2027", as in the artwork
     flex: 1 1 240px; max-width: 15em; align-self: center; padding: 0.15em 0 0.15em clamp(14px, 1.8vw, 24px);
     border-left: 6px solid var(--crimson-bright);
     font-family: var(--font-display); color: var(--mint);
     font-size: clamp(18px, 2.2vw, 30px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em;
-    @include mobile { flex-basis: 100%; }
+    // on phones the theme drops below the event name, so the name reads in one run under "2027"
+    @include mobile { flex-basis: 100%; order: 1; }
+  }
+  // The rest of the event name, on its own row under "2027" (the h1 carries it for screen readers)
+  &__by {
+    flex-basis: 100%; font-family: var(--font-display); font-weight: 600; color: var(--white);
+    font-size: clamp(18px, 2.1vw, 28px); line-height: 1.25; letter-spacing: -0.01em;
   }
 
   &__body { display: contents; }

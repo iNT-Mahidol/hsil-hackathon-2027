@@ -6,6 +6,8 @@
 
   span {
     white-space: nowrap;
-    &:not(:last-child)::after { content: " /"; color: var(--crimson); font-weight: 300; }
+    // the longest role is wider than a 360px phone, so roles may wrap inside themselves there
+    @include mobile { white-space: normal; }
+    &:not(:last-child)::after { content: "\00a0/"; color: var(--crimson); font-weight: 300; }
   }
 }

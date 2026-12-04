@@ -35,7 +35,7 @@
   // Red: Harvard crimson accent
   --red-200: #FFBDC2;   // crimson text on the dark bands: 5.3:1 at the gradient light end
   --red-400: #FF5A63;   // thin rules and dots on the dark bands (decorative, not text)
-  --red-500: #E0203C;   // the artwork's eyebrow bar
+  --red-500: #E0203C;   // the artwork's crimson bar
   --red-600: #A51C30;   // 7.5:1 on white, 6.8:1 on tint
 
   // Gray: green-tinted text
@@ -63,7 +63,7 @@
   --mint-soft: var(--green-300);      // secondary accent text on dark
 
   --crimson: var(--red-600);          // accent text and markers on light grounds
-  --crimson-bright: var(--red-500);   // eyebrow bar on the hero (decorative, as in the artwork)
+  --crimson-bright: var(--red-500);   // the bar beside the hero theme line (decorative, as in the artwork)
   --crimson-rule: var(--red-400);     // rules, bars and dots on dark bands (decorative)
   --crimson-soft: var(--red-200);     // accent text on dark bands
 

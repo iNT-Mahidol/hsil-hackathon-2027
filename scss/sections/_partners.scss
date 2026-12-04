@@ -33,7 +33,9 @@
       height: 112px; margin: -16px 0 -16px -12px;
       @include mobile { height: 84px; margin: -12px 0 -12px -9px; }
     }
-    &--partner { height: 34px; @include mobile { height: 28px; } }
+    // the Harvard Chan | HSIL lockup (harvard-hsil-720.webp, as in the header) is ~6:1 with a small second line,
+    // so it runs taller than the other logos; contain keeps its shape if a narrow phone squeezes the width
+    &--partner { height: 56px; object-fit: contain; object-position: left center; @include mobile { height: 44px; } }
     &--nia { height: 60px; @include mobile { height: 50px; } }
   }
   &__note { font-size: 15px; color: var(--ink-soft); margin-bottom: 8px; }

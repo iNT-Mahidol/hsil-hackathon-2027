@@ -18,28 +18,17 @@
   // The official seal alone, as in v2; the full Thai + English lockup stays in the partners section.
   // assets/logos/mahidol-seal-160.webp is a 160px copy of the untouched official mahidol-seal.png (3x its size here).
   &__seal {
-    flex: none; width: 44px; height: 44px; // same size as v2
-    @include mobile { width: 36px; height: 36px; }
+    flex: none; width: 48px; height: 48px;
+    @include mobile { width: 40px; height: 40px; }
   }
   &__x { flex: none; font-family: var(--font-mono); font-size: 16px; line-height: 1; color: var(--crimson); }
   // The HSIL lockup is about 6:1, so it is sized by height and may shrink in width on narrow phones.
   // assets/logos/harvard-hsil-720.webp is a 720px copy of the untouched harvard-hsil.png (2x+ its size here).
   &__partner {
-    height: 40px; width: auto; flex: none;
-    @include mobile { height: auto; max-height: 40px; width: 242px; min-width: 0; flex: 0 1 auto; }
+    height: 46px; width: auto; flex: none; // the tallest that keeps the full nav on one row at 1024px
+    @include mobile { height: auto; max-height: 44px; width: 266px; min-width: 0; flex: 0 1 auto; }
   }
 
-  // The site heading, two lines beside the logos, set off by a hairline.
-  &__title {
-    display: flex; flex-direction: column; padding-left: clamp(12px, 1.1vw, 16px); border-left: 1px solid var(--rule);
-    line-height: 1.25; color: var(--ink); white-space: nowrap;
-    // Hidden where there is no room: on phones (the hero title follows right below), and between 1024px and
-    // 1279px, where the full nav is shown and the heading would push it onto a second row.
-    @include mobile { display: none; }
-    @media (min-width: #{$tablet + 1}) and (max-width: 1279px) { display: none; }
-  }
-  &__name { font-size: 15px; font-weight: 600; }
-  &__sub { font-size: 12px; color: var(--ink-soft); }
 }
 
 .main-nav {

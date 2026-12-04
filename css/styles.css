@@ -293,13 +293,13 @@ a:hover {
 }
 .brand__seal {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
 }
 @media (max-width: 720px) {
   .brand__seal {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 }
 .brand__x {
@@ -310,45 +310,18 @@ a:hover {
   color: var(--crimson);
 }
 .brand__partner {
-  height: 40px;
+  height: 46px;
   width: auto;
   flex: none;
 }
 @media (max-width: 720px) {
   .brand__partner {
     height: auto;
-    max-height: 40px;
-    width: 242px;
+    max-height: 44px;
+    width: 266px;
     min-width: 0;
     flex: 0 1 auto;
   }
-}
-.brand__title {
-  display: flex;
-  flex-direction: column;
-  padding-left: clamp(12px, 1.1vw, 16px);
-  border-left: 1px solid var(--rule);
-  line-height: 1.25;
-  color: var(--ink);
-  white-space: nowrap;
-}
-@media (max-width: 720px) {
-  .brand__title {
-    display: none;
-  }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .brand__title {
-    display: none;
-  }
-}
-.brand__name {
-  font-size: 15px;
-  font-weight: 600;
-}
-.brand__sub {
-  font-size: 12px;
-  color: var(--ink-soft);
 }
 
 .main-nav {
@@ -565,25 +538,6 @@ a:hover {
   .split > :not(.split__label) {
     grid-column: 1/-1;
   }
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--ink);
-}
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 5px;
-  height: 1.4em;
-  border-radius: 1px;
-  background: var(--crimson);
 }
 
 .btn {
@@ -925,14 +879,6 @@ a:hover {
     grid-column: 1/-1;
   }
 }
-.hero .eyebrow {
-  color: var(--white);
-  font-size: clamp(15px, 1.4vw, 19px);
-}
-.hero .eyebrow::before {
-  background: var(--crimson-bright);
-  width: 6px;
-}
 .hero__title, .hero__year {
   font-family: var(--font-display);
   font-weight: 800;
@@ -982,7 +928,17 @@ a:hover {
 @media (max-width: 720px) {
   .hero__theme {
     flex-basis: 100%;
+    order: 1;
   }
+}
+.hero__by {
+  flex-basis: 100%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--white);
+  font-size: clamp(18px, 2.1vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .hero__body {
   display: contents;
@@ -1295,8 +1251,13 @@ a:hover {
 .roles span {
   white-space: nowrap;
 }
+@media (max-width: 720px) {
+  .roles span {
+    white-space: normal;
+  }
+}
 .roles span:not(:last-child)::after {
-  content: " /";
+  content: " /";
   color: var(--crimson);
   font-weight: 300;
 }
@@ -1804,11 +1765,13 @@ a:hover {
   }
 }
 .tiers__logo--partner {
-  height: 34px;
+  height: 56px;
+  object-fit: contain;
+  object-position: left center;
 }
 @media (max-width: 720px) {
   .tiers__logo--partner {
-    height: 28px;
+    height: 44px;
   }
 }
 .tiers__logo--nia {
