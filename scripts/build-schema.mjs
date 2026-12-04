@@ -15,8 +15,8 @@ const PAGES = [
 
 // Production URLs (the WordPress pages). The Vercel copy canonicalises to these. Change the slug here only.
 export const URLS = {
-  th: 'https://int.mahidol.ac.th/events/mahidol-harvard-hackathon-2027/',
-  en: 'https://int.mahidol.ac.th/en/events/mahidol-harvard-hackathon-2027/',
+  th: 'https://int.mahidol.ac.th/events/hsil-hackathon-2027/',
+  en: 'https://int.mahidol.ac.th/en/events/hsil-hackathon-2027/',
 };
 const SITE_NAME = { th: 'มหาวิทยาลัยมหิดล', en: 'Mahidol University' };
 const LOCALE = { th: 'th_TH', en: 'en_US' };
