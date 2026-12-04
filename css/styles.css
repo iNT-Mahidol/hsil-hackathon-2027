@@ -293,13 +293,13 @@ a:hover {
 }
 .brand__seal {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
 }
 @media (max-width: 720px) {
   .brand__seal {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 }
 .brand__x {
@@ -310,45 +310,18 @@ a:hover {
   color: var(--crimson);
 }
 .brand__partner {
-  height: 40px;
+  height: 46px;
   width: auto;
   flex: none;
 }
 @media (max-width: 720px) {
   .brand__partner {
     height: auto;
-    max-height: 40px;
-    width: 242px;
+    max-height: 44px;
+    width: 266px;
     min-width: 0;
     flex: 0 1 auto;
   }
-}
-.brand__title {
-  display: flex;
-  flex-direction: column;
-  padding-left: clamp(12px, 1.1vw, 16px);
-  border-left: 1px solid var(--rule);
-  line-height: 1.25;
-  color: var(--ink);
-  white-space: nowrap;
-}
-@media (max-width: 720px) {
-  .brand__title {
-    display: none;
-  }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .brand__title {
-    display: none;
-  }
-}
-.brand__name {
-  font-size: 15px;
-  font-weight: 600;
-}
-.brand__sub {
-  font-size: 12px;
-  color: var(--ink-soft);
 }
 
 .main-nav {
@@ -982,7 +955,20 @@ a:hover {
 @media (max-width: 720px) {
   .hero__theme {
     flex-basis: 100%;
+    order: 1;
   }
+}
+.hero__by {
+  flex-basis: 100%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--white);
+  font-size: clamp(18px, 2.1vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.hero__by-sep {
+  color: var(--crimson-bright);
 }
 .hero__body {
   display: contents;

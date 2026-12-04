@@ -62,8 +62,15 @@
     border-left: 6px solid var(--crimson-bright);
     font-family: var(--font-display); color: var(--mint);
     font-size: clamp(18px, 2.2vw, 30px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em;
-    @include mobile { flex-basis: 100%; }
+    // on phones the theme drops below the event name, so the name reads in one run under "2027"
+    @include mobile { flex-basis: 100%; order: 1; }
   }
+  // The rest of the event name, on its own row under "2027" (the h1 carries it for screen readers)
+  &__by {
+    flex-basis: 100%; font-family: var(--font-display); font-weight: 600; color: var(--white);
+    font-size: clamp(18px, 2.1vw, 28px); line-height: 1.25; letter-spacing: -0.01em;
+  }
+  &__by-sep { color: var(--crimson-bright); }
 
   &__body { display: contents; }
   &__copy {
