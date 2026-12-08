@@ -75,6 +75,7 @@ test('extracts meta from head and converts preload paths', () => {
     fonts: 'https://fonts.googleapis.com/css2?family=A&display=swap',
     preload: ['assets/hero.webp'],
     image: '',
+    image_alt: '',
     schema: '',
   });
   assert.throws(() => extractMeta('<head></head>', { prefix: '' }), /no <title>/);
@@ -87,6 +88,12 @@ const ogHead = (img) => `<head><title>T</title><meta name="description" content=
 test('extracts og:image as a landing-relative path', () => {
   assert.equal(extractMeta(ogHead('../assets/og-image.jpg'), { prefix: '../', exists: () => true }).image, 'assets/og-image.jpg');
   assert.equal(extractMeta(ogHead('assets/og-image.jpg'), { prefix: '', exists: () => true }).image, 'assets/og-image.jpg');
+});
+
+test('extracts og:image:alt and writes it to meta.php', () => {
+  const head = ogHead('assets/og-image.jpg').replace('</head>', '<meta property="og:image:alt" content="A &amp; B"></head>');
+  assert.equal(extractMeta(head, { prefix: '', exists: () => true }).image_alt, 'A & B');
+  assert.match(renderMeta({ title: 't', description: 'd', fonts: 'f', preload: [], image: '', image_alt: "It's" }, 'x'), /'image_alt' {3}=> 'It\\'s',/);
 });
 
 test('fails when og:image is missing on disk or not under assets/', () => {
