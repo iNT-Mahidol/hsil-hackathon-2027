@@ -38,6 +38,15 @@ test('injects the WordPress server time into the registration config', () => {
   );
 });
 
+test('gates the cookie-settings link on the int-cookie-consent plugin', () => {
+  const li = '<li><a href="#int-cookie-settings" data-int-cc-cookie-settings>Cookie settings</a></li>';
+  assert.equal(
+    convertBody(`<ul>${li}</ul>`, { prefix: '' }),
+    `<ul><?php if ( function_exists( 'int_cc_is_active' ) && int_cc_is_active() ) : ?>${li}<?php endif; ?></ul>`,
+  );
+  assert.throws(() => convertBody('<a href="#int-cookie-settings" data-int-cc-cookie-settings>x</a>', { prefix: '' }), /data-int-cc-cookie-settings must be/);
+});
+
 test('fails on a language link without data-lang-link', () => {
   assert.throws(() => convertBody('<a href="en/" hreflang="en">EN</a>', { prefix: '' }), /language link without data-lang-link/);
   assert.throws(() => convertBody('<a href="../">TH</a>', { prefix: '../' }), /language link without data-lang-link/);

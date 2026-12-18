@@ -71,8 +71,17 @@ export function convertBody(body, { prefix, exists = () => true }) {
       return `${start}<?php echo esc_url( int_landing_asset( '${path}' ) ); ?>"`;
     });
   });
+  // The cookie-settings link only works when the int-cookie-consent plugin is active.
+  const COOKIE_LI = /<li><a href="#int-cookie-settings" data-int-cc-cookie-settings>[^<]*<\/a><\/li>/g;
+  const gated = out.replace(
+    COOKIE_LI,
+    (li) => `<?php if ( function_exists( 'int_cc_is_active' ) && int_cc_is_active() ) : ?>${li}<?php endif; ?>`,
+  );
+  if ((out.match(/\sdata-int-cc-cookie-settings/g) ?? []).length !== (out.match(COOKIE_LI) ?? []).length) {
+    errors.push('data-int-cc-cookie-settings must be exactly <li><a href="#int-cookie-settings" data-int-cc-cookie-settings>…</a></li>');
+  }
   fail(errors, 'body');
-  return out;
+  return gated;
 }
 
 export function extractMeta(html, { prefix, exists = () => true }) {
