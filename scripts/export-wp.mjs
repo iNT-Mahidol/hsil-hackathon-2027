@@ -1,5 +1,5 @@
 // Exports the static site to dist/wordpress/, the folder the WordPress theme serves
-// (landings/hsil-hackathon-2027/ in INT-Classic-Theme-WP). Conventions: CLAUDE.md "WordPress export".
+// (landings/harvard-hsil-hackathon-2027/ in INT-Classic-Theme-WP). Conventions: CLAUDE.md "WordPress export".
 import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
@@ -75,7 +75,7 @@ export function convertBody(body, { prefix, exists = () => true }) {
   const COOKIE_LI = /<li><a href="#int-cookie-settings" data-int-cc-cookie-settings>[^<]*<\/a><\/li>/g;
   const gated = out.replace(
     COOKIE_LI,
-    (li) => `<?php if ( function_exists( 'int_cc_is_active' ) && int_cc_is_active() ) : ?>${li}<?php endif; ?>`,
+    (li) => `<?php if ( function_exists( 'int_cc_is_active' ) && int_cc_is_active() ) : ?>\n${li}\n<?php endif; ?>`,
   );
   if ((out.match(/\sdata-int-cc-cookie-settings/g) ?? []).length !== (out.match(COOKIE_LI) ?? []).length) {
     errors.push('data-int-cc-cookie-settings must be exactly <li><a href="#int-cookie-settings" data-int-cc-cookie-settings>…</a></li>');

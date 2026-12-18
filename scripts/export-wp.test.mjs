@@ -42,7 +42,7 @@ test('gates the cookie-settings link on the int-cookie-consent plugin', () => {
   const li = '<li><a href="#int-cookie-settings" data-int-cc-cookie-settings>Cookie settings</a></li>';
   assert.equal(
     convertBody(`<ul>${li}</ul>`, { prefix: '' }),
-    `<ul><?php if ( function_exists( 'int_cc_is_active' ) && int_cc_is_active() ) : ?>${li}<?php endif; ?></ul>`,
+    `<ul><?php if ( function_exists( 'int_cc_is_active' ) && int_cc_is_active() ) : ?>\n${li}\n<?php endif; ?></ul>`,
   );
   assert.throws(() => convertBody('<a href="#int-cookie-settings" data-int-cc-cookie-settings>x</a>', { prefix: '' }), /data-int-cc-cookie-settings must be/);
 });

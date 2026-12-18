@@ -15,14 +15,14 @@ const PAGES = [
 
 // Production URLs (the WordPress pages). The Vercel copy canonicalises to these. Change the slug here only.
 export const URLS = {
-  th: 'https://int.mahidol.ac.th/events/hsil-hackathon-2027/',
-  en: 'https://int.mahidol.ac.th/en/events/hsil-hackathon-2027/',
+  th: 'https://int.mahidol.ac.th/events/harvard-hsil-hackathon-2027/',
+  en: 'https://int.mahidol.ac.th/en/events/harvard-hsil-hackathon-2027/',
 };
 const SITE_NAME = { th: 'มหาวิทยาลัยมหิดล', en: 'Mahidol University' };
 const LOCALE = { th: 'th_TH', en: 'en_US' };
 const OG_IMAGE_ALT = {
-  th: 'HSIL Hackathon 2027 by Mahidol University | Thailand Hub วันที่ 9–10 เมษายน 2570 ณ กรุงเทพมหานคร',
-  en: 'HSIL Hackathon 2027 by Mahidol University | Thailand Hub, 9–10 April 2027, Bangkok',
+  th: 'Harvard HSIL Hackathon 2027 by Mahidol University | Thailand Hub วันที่ 9–10 เมษายน 2570 ณ กรุงเทพมหานคร',
+  en: 'Harvard HSIL Hackathon 2027 by Mahidol University | Thailand Hub, 9–10 April 2027, Bangkok',
 };
 
 // Confirmed event facts (dates also in js/main.js HACKATHON_START_UTC)
