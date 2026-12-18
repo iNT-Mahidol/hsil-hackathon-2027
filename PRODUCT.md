@@ -23,7 +23,7 @@ Success has two equal parts:
 
 ## Positioning
 
-The only official Thailand Hub of the global HSIL Hackathon: the 8th global edition and the 2nd in Thailand, run by Mahidol University. Local winners have a selection-based path to Harvard's Bootcamps and Demo Day at Boston AI Week. It is free, takes no equity, and HSIL claims no intellectual property.
+The only official Thailand Hub of the global Harvard HSIL Hackathon: the 8th global edition and the 2nd in Thailand, run by Mahidol University. Local winners have a selection-based path to Harvard's Bootcamps and Demo Day at Boston AI Week. It is free, takes no equity, and HSIL claims no intellectual property.
 
 ## Operating Context
 
