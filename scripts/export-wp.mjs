@@ -1,5 +1,5 @@
 // Exports the static site to dist/wordpress/, the folder the WordPress theme serves
-// (landings/hsil-hackathon-2027/ in INT-Classic-Theme-WP). Conventions: CLAUDE.md "WordPress export".
+// (landings/harvard-hsil-hackathon-2027/ in INT-Classic-Theme-WP). Conventions: CLAUDE.md "WordPress export".
 import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
